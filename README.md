@@ -21,7 +21,6 @@
   <a href="#play-in-three-steps">Play in three steps</a> ·
   <a href="#status">Download</a> ·
   <a href="#features-in-detail">Features</a> ·
-  <a href="#how-it-works">How it works</a> ·
   <a href="#controls">Controls</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
   <a href="https://github.com/almost-drowned-rat/Orta-Recompiled">Windows / Linux</a>
@@ -45,8 +44,8 @@ is translated and compiled **on your device** once, and then it plays - with tou
 > **A Turnip driver is required.** Use the app with a **Turnip** driver (Mesa's open Vulkan driver for Adreno GPUs),
 > not with the phone's own driver: the system drivers showed graphics glitches or were too old. Tested with
 > **purple-turnip T30** - [`turnip_mrpurple_T30-toasted.adpkg.zip`](https://github.com/MrPurple666/purple-turnip/releases/tag/vturnip_mrpurple_T30-toasted.adpkg)
-> (Mesa Turnip 26.3.0, Vulkan 1.4.359, by MrPurple666). Download that file to your device and choose it in the app
-> (see *How it works*). The driver is not part of the app.
+> (Mesa Turnip 26.3.0, Vulkan 1.4.359, by MrPurple666). Download that file to your device and choose it in the app.
+> The driver is not part of the app.
 
 > **Only tested on Snapdragon.** I only have Android devices with a **Snapdragon 8 Gen 1** and a **Snapdragon 8 Gen 2**
 > (Adreno 730 / 740), so I cannot test any other chip (Exynos, Tensor, MediaTek / Mali, older Snapdragons). And since
@@ -149,56 +148,6 @@ Click a topic to open it.
   graphics glitches. No driver is shipped with the app.
 - Your own **Panzer Dragoon Orta (Europe)** disc image (`.iso`)
 - Free storage: about **7 GB** during the first start (the image is copied in and extracted), about **3.5 GB** after it
-
-## How it works
-
-```mermaid
-flowchart LR
-    A["Your disc image<br/>(Europe / PAL)"] --> B["Copy in<br/>and extract"]
-    B --> C["Translate<br/>Xbox code to C"]
-    C --> D["Compile<br/>for arm64"]
-    D --> E["Native Orta<br/>Vulkan"]
-```
-
-The app never contains any of the game's code: at the first start it copies your disc image in and extracts it (the
-copy is deleted afterwards), then translates the game's code to C and compiles it on the device - once, and once
-more after an app update. The picture is drawn with Vulkan, through the system driver or a Turnip driver you choose.
-
-### Step by step
-
-1. Install the app and start it. The setup screen opens.
-2. **Browse...** your disc image.
-3. **Graphics driver (change...)**: keep the *system driver*, or choose *Turnip driver from a file* and pick the
-   Turnip package (`turnip_mrpurple_T30-toasted.adpkg.zip`, e.g. from your Download folder). You can change it any
-   time later in **BACK > Settings > Graphics driver**. (On a device whose own driver is too old, the app asks for a
-   Turnip package before the setup.)
-4. **Install.** The image is copied into the app and extracted (the copy is deleted afterwards; your own file stays
-   where it is), then the game's code is translated and compiled on the device - **once**, about 7-10 minutes (and
-   once more after an app update, without asking for the disc again). Keep the app open; the screen stays on.
-   **Quit** asks first, then stops cleanly.
-5. **Play.** Every later start goes straight into the game.
-
-**Frame rate at first:** while you play, the frame rate drops now and then at the beginning and gets better the longer
-you play. That is the shader compilation: every new effect, scene or menu needs its shaders built once on the device,
-and they are cached for the next time. After a while (and on every later start) it runs much smoother.
-
-**Your files - saves and media:** they live in the app's folder in shared storage, reachable with adb or a file
-manager (one that shows `Android/data`):
-
-```
-/storage/emulated/0/Android/data/io.github.almostdrownedrat.orta/files/
-  saves/   your saves + settings.ini
-  media/   boot.mpg (your own boot animation)
-```
-
-Back up your saves with `adb pull /sdcard/Android/data/io.github.almostdrownedrat.orta/files/saves`.
-**Uninstalling the app deletes this folder too** - back up first. The game itself (translated and compiled from your
-disc) stays in the app's internal storage.
-
-**Boot animation (optional):** your own `boot.mpg` (MPEG-1 video + MP2 audio, like the PC port) plays before the
-title. Either **BACK > Settings > Boot animation > Import file...**, or copy it with adb:
-`adb push boot.mpg /sdcard/Android/data/io.github.almostdrownedrat.orta/files/media/`. Turn it on / off in the game:
-OPTIONS > RECOMP OPTIONS > BOOT ANIMATION. **BACK > Settings > Boot animation > None** removes it again.
 
 ## Controls
 
